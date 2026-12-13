@@ -1,11 +1,11 @@
-# Etapa 1: Construcción (Compila el .jar)
-FROM maven:3.9-eclipse-temurin-17 AS build
+# Etapa 1: Construcción (Usamos una imagen de Maven con Java 21)
+FROM maven:3.9.8-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY . .
 RUN mvn clean package -DskipTests
 
-# Etapa 2: Ejecución (Corre el .jar en un entorno ligero)
-FROM eclipse-temurin:17-jre
+# Etapa 2: Ejecución (Usamos una imagen de Java 21 para correr el .jar)
+FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 # Render nos da la variable $PORT, usamos ese puerto
